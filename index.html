@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Safety Officer – Occupational Health &amp; Safety Assistant</title>
+  <meta name="description" content="Your Intelligent Occupational Health & Safety Assistant. Get instant guidance on workplace safety, OHS regulations, PPE, risk assessments, and labour compliance.">
+  <meta name="keywords" content="OHS, occupational health safety, workplace safety, PPE, risk assessment, OSHA, ISO 45001, Bhutan OHS">
+  <meta property="og:title" content="AI Safety Officer">
+  <meta property="og:description" content="Your Intelligent Occupational Health & Safety Assistant">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Info Banner ─────────────────────────────────── -->
+<div id="info-banner" style="background:var(--primary);color:#fff;padding:.5rem 0;font-size:.82rem;text-align:center">
+  <div class="container d-flex justify-content-between align-items-center">
+    <span><i class="fa-solid fa-circle-info me-2"></i>AI Safety Officer is in beta. Answers are for guidance only — always verify with your local OHS authority.</span>
+    <button id="dismiss-banner" style="background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:1rem">&times;</button>
+  </div>
+</div>
+
+<!-- ── Navigation ──────────────────────────────────── -->
+<nav class="navbar-ohs">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="index.html" class="navbar-brand-ohs">
+      <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div>
+        <span class="brand-name">AI Safety Officer</span>
+        <span class="brand-sub">OHS Assistant</span>
+      </div>
+    </a>
+    <!-- Desktop nav -->
+    <div class="d-none d-lg-flex align-items-center gap-1">
+      <a href="index.html"     class="nav-link-ohs active">Home</a>
+      <a href="chat.html"      class="nav-link-ohs">AI Assistant</a>
+      <a href="resources.html" class="nav-link-ohs">Knowledge Base</a>
+      <a href="about.html"     class="nav-link-ohs">About</a>
+      <a href="contact.html"   class="nav-link-ohs">Contact</a>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button class="dark-toggle" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <a href="chat.html" class="btn-primary-ohs d-none d-md-flex"><i class="fa-solid fa-robot"></i> Start Chat</a>
+      <!-- Mobile burger -->
+      <button class="btn-icon d-lg-none" data-bs-toggle="collapse" data-bs-target="#mobile-nav">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile nav -->
+  <div class="collapse" id="mobile-nav">
+    <div class="container py-2 d-flex flex-column gap-1">
+      <a href="index.html"     class="nav-link-ohs">Home</a>
+      <a href="chat.html"      class="nav-link-ohs">AI Assistant</a>
+      <a href="resources.html" class="nav-link-ohs">Knowledge Base</a>
+      <a href="about.html"     class="nav-link-ohs">About</a>
+      <a href="contact.html"   class="nav-link-ohs">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="hero-badge">
+          <i class="fa-solid fa-shield-halved"></i>
+          AI-Powered OHS Guidance
+        </div>
+        <h1 class="hero-title mb-3">AI Safety Officer</h1>
+        <p class="hero-subtitle">Your Intelligent Occupational Health &amp; Safety Assistant. Get instant, regulation-referenced guidance on workplace safety, PPE, risk assessments, and labour compliance.</p>
+
+        <!-- Search form -->
+        <form id="hero-search-form" class="hero-search">
+          <i class="fa-solid fa-magnifying-glass" style="color:rgba(255,255,255,.5)"></i>
+          <input id="hero-search-input" type="text" placeholder="Ask about workplace safety…" autocomplete="off">
+          <button type="submit"><i class="fa-solid fa-paper-plane"></i> Ask Now</button>
+        </form>
+
+        <!-- Example pills -->
+        <div class="hero-pills">
+          <span class="hero-pill">Safety harness requirements</span>
+          <span class="hero-pill">Confined space checklist</span>
+          <span class="hero-pill">Welding PPE</span>
+          <span class="hero-pill">Chemical storage</span>
+          <span class="hero-pill">Lockout/Tagout</span>
+          <span class="hero-pill">Fire extinguisher</span>
+        </div>
+      </div>
+
+      <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+        <div class="hero-visual">
+          <div class="hero-card-float">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <div style="width:32px;height:32px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div>
+                <div style="color:#fff;font-size:.82rem;font-weight:600">AI Safety Officer</div>
+                <div style="color:rgba(255,255,255,.4);font-size:.7rem">Online · Ready to help</div>
+              </div>
+            </div>
+            <div class="ai-chat-preview">
+              <div class="msg user">What PPE is required for welding? 🔥</div>
+              <div class="msg ai">
+                <strong>Welding PPE Requirements:</strong><br>
+                • Welding helmet (shade 10-14)<br>
+                • Flame-resistant gloves &amp; clothing<br>
+                • Respiratory protection (N95+)<br>
+                • Steel-toed safety boots<br>
+                <em style="font-size:.75em;opacity:.7">Per OSHA 1910.252 &amp; ISO 45001</em>
+              </div>
+              <div class="msg ai" style="padding:.4rem .6rem">
+                <div class="typing-dots"><span></span><span></span><span></span></div>
+                <span style="font-size:.75rem;opacity:.6;margin-left:.3rem">Preparing follow-up…</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats Bar ────────────────────────────────────── -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="row text-center g-3">
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-number"><span data-count="500" data-suffix="+">0+</span></div>
+        <div class="stat-label">OHS Topics Covered</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-number"><span data-count="50" data-suffix="+">0+</span></div>
+        <div class="stat-label">Regulations Referenced</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-number"><span data-count="20" data-suffix="+">0+</span></div>
+        <div class="stat-label">Safety Categories</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Available Anytime</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Features Section ─────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="section-eyebrow">Why Use AI Safety Officer</p>
+      <h2>Everything You Need for Workplace Safety</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon blue"><i class="fa-solid fa-robot"></i></div>
+          <h3>AI-Powered Guidance</h3>
+          <p>Ask any OHS question in plain language. Get instant, structured answers with references to relevant regulations and standards.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon green"><i class="fa-solid fa-book-open"></i></div>
+          <h3>Regulation Library</h3>
+          <p>Covers Bhutan OHS Regulation, Labour Act, ISO 45001, OSHA, ILO Conventions, NIOSH, WHO, and HSE UK guidelines.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon orange"><i class="fa-solid fa-clipboard-check"></i></div>
+          <h3>Safety Checklists</h3>
+          <p>Interactive checklists for confined spaces, working at heights, LOTO, fire safety, and more — ready to use on-site.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon green"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Risk Assessment Help</h3>
+          <p>Step-by-step guidance on hazard identification, risk rating, hierarchy of controls, and documentation requirements.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon blue"><i class="fa-solid fa-mobile-screen"></i></div>
+          <h3>Works Everywhere</h3>
+          <p>Fully responsive design works on desktop, tablet, and mobile. Access safety guidance from the office or job site.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon orange"><i class="fa-solid fa-lock"></i></div>
+          <h3>Privacy First</h3>
+          <p>Local knowledge base means your queries stay private. No account required. Optionally connect your own AI API key.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Category Showcase ─────────────────────────────── -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="section-eyebrow">Knowledge Coverage</p>
+      <h2>Safety Topics We Cover</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="category-grid">
+      <a href="resources.html#ppe"          class="category-card"><span class="cat-icon">🦺</span><div><div class="cat-name">PPE</div><div class="cat-count">8 articles</div></div></a>
+      <a href="resources.html#construction" class="category-card"><span class="cat-icon">🏗️</span><div><div class="cat-name">Construction</div><div class="cat-count">12 articles</div></div></a>
+      <a href="resources.html#electrical"   class="category-card"><span class="cat-icon">⚡</span><div><div class="cat-name">Electrical Safety</div><div class="cat-count">7 articles</div></div></a>
+      <a href="resources.html#chemical"     class="category-card"><span class="cat-icon">⚗️</span><div><div class="cat-name">Chemical Safety</div><div class="cat-count">9 articles</div></div></a>
+      <a href="resources.html#fire"         class="category-card"><span class="cat-icon">🔥</span><div><div class="cat-name">Fire Safety</div><div class="cat-count">6 articles</div></div></a>
+      <a href="resources.html#confined"     class="category-card"><span class="cat-icon">🕳️</span><div><div class="cat-name">Confined Spaces</div><div class="cat-count">5 articles</div></div></a>
+      <a href="resources.html#heights"      class="category-card"><span class="cat-icon">🪜</span><div><div class="cat-name">Working at Heights</div><div class="cat-count">7 articles</div></div></a>
+      <a href="resources.html#lockout"      class="category-card"><span class="cat-icon">🔒</span><div><div class="cat-name">Lockout/Tagout</div><div class="cat-count">4 articles</div></div></a>
+      <a href="resources.html#machine"      class="category-card"><span class="cat-icon">⚙️</span><div><div class="cat-name">Machine Safety</div><div class="cat-count">8 articles</div></div></a>
+      <a href="resources.html#risk"         class="category-card"><span class="cat-icon">📋</span><div><div class="cat-name">Risk Assessment</div><div class="cat-count">6 articles</div></div></a>
+      <a href="resources.html#emergency"    class="category-card"><span class="cat-icon">🚨</span><div><div class="cat-name">Emergency Response</div><div class="cat-count">5 articles</div></div></a>
+      <a href="resources.html#ergonomics"   class="category-card"><span class="cat-icon">🪑</span><div><div class="cat-name">Ergonomics</div><div class="cat-count">5 articles</div></div></a>
+    </div>
+    <div class="text-center mt-4">
+      <a href="resources.html" class="btn-primary-ohs"><i class="fa-solid fa-arrow-right"></i> Browse All Articles</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Who Uses AI Safety Officer ───────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="section-eyebrow">Designed For</p>
+      <h2>Who Uses AI Safety Officer</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="text-center">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">🏢</div>
+          <div style="font-weight:600;font-size:.9rem;color:var(--text)">Employers</div>
+          <div style="font-size:.78rem;color:var(--text-muted)">Understand duties and obligations</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="text-center">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">👷</div>
+          <div style="font-weight:600;font-size:.9rem;color:var(--text)">Workers</div>
+          <div style="font-size:.78rem;color:var(--text-muted)">Know your rights and responsibilities</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="text-center">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">🦺</div>
+          <div style="font-weight:600;font-size:.9rem;color:var(--text)">Safety Officers</div>
+          <div style="font-size:.78rem;color:var(--text-muted)">Quick regulation reference</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="text-center">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">🔍</div>
+          <div style="font-weight:600;font-size:.9rem;color:var(--text)">Inspectors</div>
+          <div style="font-size:.78rem;color:var(--text-muted)">Compliance guidance on the go</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="text-center">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">🎓</div>
+          <div style="font-weight:600;font-size:.9rem;color:var(--text)">Students</div>
+          <div style="font-size:.78rem;color:var(--text-muted)">Study OHS topics interactively</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="text-center">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">🌐</div>
+          <div style="font-weight:600;font-size:.9rem;color:var(--text)">Public</div>
+          <div style="font-size:.78rem;color:var(--text-muted)">Learn workplace safety basics</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA Section ──────────────────────────────────── -->
+<section class="section section-alt">
+  <div class="container text-center">
+    <div style="max-width:560px;margin:auto">
+      <div style="font-size:3rem;margin-bottom:1rem">🛡️</div>
+      <h2 class="mb-3">Ready to Make Your Workplace Safer?</h2>
+      <p class="mb-4">Ask your first OHS question right now — no account or sign-up required.</p>
+      <a href="chat.html" class="btn-primary-ohs" style="font-size:1rem;padding:.8rem 2rem">
+        <i class="fa-solid fa-robot"></i> Start Using AI Safety Officer
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="navbar-brand-ohs footer-brand mb-3">
+          <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <span class="brand-name" style="color:#fff">AI Safety Officer</span>
+            <span class="brand-sub">OHS Assistant</span>
+          </div>
+        </div>
+        <p style="font-size:.85rem;color:rgba(255,255,255,.5)">An AI-powered Occupational Health &amp; Safety assistant providing instant, regulation-referenced workplace safety guidance.</p>
+        <p style="font-size:.78rem;color:rgba(255,255,255,.3);margin-top:.75rem">Department of Labour &amp; Human Resources placeholder</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Tools</h6>
+        <ul class="footer-links">
+          <li><a href="chat.html">AI Assistant</a></li>
+          <li><a href="resources.html">Knowledge Base</a></li>
+          <li><a href="resources.html#checklists">Checklists</a></li>
+          <li><a href="resources.html#downloads">Downloads</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Pages</h6>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Legal</h6>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Disclaimer</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Resources</h6>
+        <ul class="footer-links">
+          <li><a href="https://github.com" target="_blank">GitHub Repository</a></li>
+          <li><a href="about.html#roadmap">Roadmap</a></li>
+          <li><a href="contact.html">Report Issue</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 AI Safety Officer. For guidance only — not legal advice.</span>
+      <span class="version-badge">v1.0.0</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button id="scroll-top" style="position:fixed;bottom:1.5rem;right:1.5rem;width:42px;height:42px;background:var(--primary);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:.9rem;box-shadow:var(--shadow-lg);opacity:0;transition:opacity .3s;z-index:500" title="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
